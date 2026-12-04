@@ -29,7 +29,7 @@ tags: [topic1, topic2]
 
 ## Atomicity
 
-One knowledge area per page (a knowledge area is what the project will be asked about: [ingest.md](ingest.md), step 3). Soft limit — 400 lines or 40 KB, hard limit — 800 lines: past it, split first. A split needs the human's "yes": an overview page (`parts:`, links to the parts), the parts (`part_of:`), each with its own `## Current`. `principles/` are split by applicability, numbers are kept. A part of a split knowledge area is not a parallel page. Any single read stays within the context window.
+One knowledge area per page (a knowledge area is what the project will be asked about: [ingest.md](ingest.md), step 3). Soft limit — 400 lines or 40 KB, hard limit — 800 lines: past it, split first. The limit is for wiki pages; `wiki/index.md` and `wiki/log.md` are not pages, it doesn't apply to them. A split needs the human's "yes": an overview page (`parts:`, links to the parts), the parts (`part_of:`), each with its own `## Current`. `principles/` are split by applicability, numbers are kept. A part of a split knowledge area is not a parallel page. Any single read stays within the context window.
 
 ## Current and types
 
@@ -45,7 +45,7 @@ The "from" date — when the value took effect; unknown — no "from …". The p
 
 By type:
 - `entities/` — no `## Current` section: a changing value is a header field (fields may be added), the previous one — the line `- DD.MM.YYYY: <field> was <value> → <new>` in `## History`.
-- `decisions/` are not edited in place: a new decision — a new ADR ([decision-lifecycle.md](decision-lifecycle.md)); an ADR made under the previous value is left untouched.
+- `decisions/` are not edited in place: a new decision — a new ADR ([decision-lifecycle.md](decision-lifecycle.md)); an ADR made under the previous value is left untouched. The decision's text doesn't change; service edits — the replacement mark per [decision-lifecycle.md](decision-lifecycle.md), the rest — per [lint.md](lint.md).
 - `principles/` — a replaced rule gets a new number; the old entry gets the line `superseded DD.MM.YYYY → P-YY`, the file's `status:` is not touched.
 - `synthesis/` is rewritten; `architecture/` — per [software-engineering.md](software-engineering.md) (the code is the truth); measurement series — a journal page; a hypothesis status — `status:`.
 
