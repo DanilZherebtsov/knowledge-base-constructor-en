@@ -14,17 +14,42 @@ sources:                  # mandatory
   - https://...
 supersedes: [adr-0007]    # optional
 superseded_by: [adr-0014] # optional
+part_of: [<overview>]     # optional: a part of a split knowledge area
+parts: [<part>, <part>]   # optional: on the overview page
+not_same: [<page>]        # optional: definitely different despite a similar name
 tags: [topic1, topic2]
 ---
 ```
 
 **`sources:` is mandatory.** A claim without a source is a hallucination dressed up as fact; lint rejects pages without sources.
 
-**A citation carries a location.** A source link comes with the specific place (page / paragraph / timecode); without it, it's a paraphrase, not a citation. The location format depends on the kind of source. This is a write-side rule: it governs new pages; no retroactive cleanup of old ones is required.
+**Link fields** (`part_of`, `parts`, `not_same`) — page names without `.md`, as a list like `supersedes`; set in pairs, on both pages.
+
+**A citation carries a location.** A source link comes with the specific place (page / paragraph / timecode); without it, it's a paraphrase, not a citation. The location format depends on the kind of source. On a knowledge area page — for each claim on its own line, with its date; `sources:` is the summary list. This is a write-side rule: it governs new pages; no retroactive cleanup of old ones is required.
 
 ## Atomicity
 
-One concept per page. Soft limit 400 lines, hard limit 800. Past 400 — split out subpages and link them. Any single read stays within the context window.
+One knowledge area per page (a knowledge area is what the project will be asked about: [ingest.md](ingest.md), step 3). Soft limit — 400 lines or 40 KB, hard limit — 800 lines: past it, split first. A split needs the human's "yes": an overview page (`parts:`, links to the parts), the parts (`part_of:`), each with its own `## Current`. `principles/` are split by applicability, numbers are kept. A part of a split knowledge area is not a parallel page. Any single read stays within the context window.
+
+## Current and types
+
+A knowledge area page where a value has changed opens with **one** `## Current` section:
+
+```
+## Current
+- <what>: <value> — from DD.MM.YYYY → [entry](#anchor)
+- <what>: conflict — <A> (DD.MM.YYYY, [source](…)) / <B> (DD.MM.YYYY, [source](…))
+```
+
+The "from" date — when the value took effect; unknown — no "from …". The page's main text — below, unchanged; the previous entry stays in place with the mark `superseded DD.MM.YYYY → <new>` (the date — when the new one took effect; unknown — the date of writing); the page's `status:` does not change. The section is created at the first change of a value; never a second one. A value not yet in effect — the line "(not yet in effect, from DD.MM.YYYY)" in the entry, not in `## Current`.
+
+By type:
+- `entities/` — no `## Current` section: a changing value is a header field (fields may be added), the previous one — the line `- DD.MM.YYYY: <field> was <value> → <new>` in `## History`.
+- `decisions/` are not edited in place: a new decision — a new ADR ([decision-lifecycle.md](decision-lifecycle.md)); an ADR made under the previous value is left untouched.
+- `principles/` — a replaced rule gets a new number; the old entry gets the line `superseded DD.MM.YYYY → P-YY`, the file's `status:` is not touched.
+- `synthesis/` is rewritten; `architecture/` — per [software-engineering.md](software-engineering.md) (the code is the truth); measurement series — a journal page; a hypothesis status — `status:`.
+
+The line "possibly not the same: <basis>" — right under the page heading, with the same mark on its line in `wiki/index.md` ([ingest.md](ingest.md), step 3.2).
 
 ## Cross-links
 
@@ -78,7 +103,7 @@ A segment, a competitor, a fact, a regulation, an insight. Grouped by prefixes, 
 
 ### entities/ — counterparties and people
 
-A counterparty card. Grouped by prefixes: `supplier-` `client-` `contractor-` `staff-` `landlord-` `partner-`.
+A card of a counterparty or a person — one per them. Grouped by prefixes: `supplier-` `client-` `contractor-` `staff-` `landlord-` `partner-`.
 
 ```
 # <Counterparty name>
@@ -87,9 +112,10 @@ Status: <active | chosen | rejected | archived>
 Who: <role in the project>
 Contacts: <phone/email/channel>
 Terms: <rate, commission, term, etc. — with a source>
+Identity key: <a number they have only one of: tax ID, customer number; none — empty>
 
 ## History
-<the timeline of dealings>
+<the timeline of dealings; a previous field value — `- DD.MM.YYYY: <field> was <value> → <new>`>
 
 ## Links
 <links to ADRs, deals, other cards>

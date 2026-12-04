@@ -14,7 +14,7 @@ Codex reads `AGENTS.md` on its own — from every folder from the git root down 
 
 Once per project (verified on Codex 0.169, 2026-11-16):
 1. **Trust the folder** — Codex asks on first open: "Trust and continue", not "Open restricted". Without trust neither the project's settings (limit, style) nor its checks work.
-2. **Approve the project's checks** — type `/hooks` and approve what belongs to this project. To the human — in the words "turn on the reminders, the saving prompt and the protection of the source documents" ([lint.md](../lint.md), "How to describe the checks to the human"), without the word "checks".
+2. **Approve the project's checks** — in the terminal type `/hooks`, in the Codex app or the editor extension open the settings, the "Hooks" section; approve what belongs to this project (the app's section — from its interface strings, 02.12.2026; approving there not tested in practice). To the human — in the words "turn on the reminders, the saving prompt and the protection of the source documents" ([lint.md](../lint.md), "How to describe the checks to the human"), without the word "checks".
 3. **Restart Codex** — until then it reads the previous settings.
 
 Python 3 is needed — `python3`, `python` or `py`. A project without git works (verified there too). On Windows in PowerShell 5.1, read project files with `-Encoding UTF8` and edit them with your own editing tool, not PowerShell commands: otherwise non-Latin text gets corrupted.
@@ -23,8 +23,8 @@ Python 3 is needed — `python3`, `python` or `py`. A project without git works 
 
 - **Settings files:** `.codex/hooks.json` — the project's checks; `.codex/config.toml` — the limit and the reply style; `.codex/agents/` — subagent roles (the `reviewer`). Personal — `~/.codex/config.toml` (or the folder from `CODEX_HOME`).
 - **The project's checks** — entries in `.codex/hooks.json`: `SessionStart` → `hooks/start.py`; `UserPromptSubmit` → `hooks/consent.py`; `PreToolUse` (`Bash|apply_patch`) → `hooks/raw_guard.py`; `Stop` → `hooks/judge.py`. The command (`command` — Mac and Linux, `commandWindows` — Windows, PowerShell) finds the project root by `.codex/hooks.json` and runs the script with the first Python found; a failure doesn't stop the work.
-- **Turning all checks off at once** — reject them in `/hooks` (we haven't checked a separate project switch in Codex's settings).
-- **Approval is by the entries' contents.** An entry's command in `.codex/hooks.json` for the human's system changed — `command` on Mac and Linux, `commandWindows` on Windows (after a project update or an edit) — the approval is dropped and the checks silently don't run until the human approves them again in `/hooks`. Editing the `hooks/` scripts themselves doesn't drop approval; changed entries are named by the journal under "How to accept".
+- **Turning all checks off at once** — reject them where they are approved (step 2 of "First setup"; we haven't checked a separate project switch in Codex's settings).
+- **Approval is by the entries' contents.** An entry's command in `.codex/hooks.json` for the human's system changed — `command` on Mac and Linux, `commandWindows` on Windows (after a project update or an edit) — the approval is dropped and the checks silently don't run until the human approves them again (step 2 of "First setup"). Editing the `hooks/` scripts themselves doesn't drop approval; changed entries are named by the journal under "How to accept".
 - **The `raw/` guard** sees edits via `apply_patch` and shell commands; it checks commands by patterns. It doesn't see input into an already running program (`write_stdin`) — verified 2026-11-16 on Codex 0.169: a write into `raw/` from a running interpreter went through; nor the tools of connected servers. That is why the "`raw/` is immutable" rule outranks the guard: don't write into `raw/` by any route. Don't work around the guard's refusal and don't ask to allow it in Codex's window.
 
 ## Reply style
@@ -68,6 +68,6 @@ The common procedure — [lint.md](../lint.md), "Deletion when the environment b
 The common procedure — [lint.md](../lint.md), "Writing the checks and program settings"; here — Codex.
 
 - The sandbox doesn't allow writing into `.codex/` without approval — that is not the human's refusal: ask them to allow it in Codex's window.
-- What is needed from the human in the question (item 2 of the common procedure): allow the write in the window, switch the permission mode, trust the folder, or turn on the reminders, the saving prompt and the protection of the source documents (`/hooks`, approve what belongs to this project) — name what is needed.
-- **After writing `.codex/hooks.json`** — if the command for the human's system changed, ask them to turn on the reminders, the saving prompt and the protection of the source documents again (`/hooks`, approve what belongs to this project) and restart Codex (item 6 of the common procedure).
+- What is needed from the human in the question (item 2 of the common procedure): allow the write in the window, switch the permission mode, trust the folder, or turn on the reminders, the saving prompt and the protection of the source documents (step 2 of "First setup") — name what is needed.
+- **After writing `.codex/hooks.json`** — if the command for the human's system changed, ask them to turn on the reminders, the saving prompt and the protection of the source documents again (step 2 of "First setup") and restart Codex (item 6 of the common procedure).
 - In the description for the human, name the cost of the after-reply check: "when signed in with an API key, this costs money".

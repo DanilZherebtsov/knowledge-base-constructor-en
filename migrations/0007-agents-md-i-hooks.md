@@ -184,7 +184,7 @@ In plain words, without the forbidden words:
 - **the new rules take effect from a new chat — start the next task in a new one**; a check: in a new chat ask "which version is the project?" — I'll name 3.0.0 without opening files;
 - **Claude Desktop** (if the project is open there): in **Project settings → Memory → Project instructions** replace the line with "Before your first reply in every chat, read AGENTS.md from the project folder and follow it; if you can't open the file, say so. Write to files in this folder, not to the app's memory (MEMORY.md).";
 - **Codex** (if you work there): trust the folder ("Trust and continue"), type `/hooks` and approve what belongs to this project (this turns on the reminders, the saving prompt and the protection of the source documents), restart Codex;
-- **Qwen Code** (if you work there): open it in the project folder interactively and agree when it asks (or type `/hooks` and approve what belongs to this project) — this turns on the reminders, the saving prompt and the protection of the source documents;
+- **Qwen Code** (if you work there): start it in a terminal with the `qwen` command in the project folder (not from the editor) and in the "Untrusted hooks…" window choose "Approve these hooks" — this turns on the reminders, the saving prompt and the protection of the source documents;
 - hooks turned off in step 1.6 (`disableAllHooks`) — remove that line from `.claude/settings.local.json`;
 - replacements in personal settings the human writes themselves, and old scripts that stayed — what and where;
 - links to `CLAUDE.md` in the project's own files — a list with the proposed replacement (step 6.7);

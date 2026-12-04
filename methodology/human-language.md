@@ -24,7 +24,7 @@ An example from a construction-estimates project. Both texts describe the same e
 >
 > Recalculating is possible in principle if we supply the size of one piece. Do that now, or leave it as is?
 
-_The example shows language, not form: by the reply style the question needs your recommendation and the cost of each option, with no bold subheadings; details would go below the line "The rest — no decision needed now:"._
+_The example shows language, not form: by the reply style the question needs your recommendation and the cost of each option, with no bold subheadings; below the line "The rest — no decision needed now:" would go a few lines to check you by, for example what the figures rest on._
 
 ## What actually changed
 

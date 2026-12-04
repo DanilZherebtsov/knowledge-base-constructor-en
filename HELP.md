@@ -24,7 +24,7 @@ The more precise the input, the less guessing on the output.
 
 ## How I reply
 
-On top — what came out and what needs deciding now. Below the line "The rest — no decision needed now" — what I decided myself, what I did that can't be undone (sent, deleted), and what the numbers rest on: look there if the top says "decided myself" or you want to check me. Too long or unclear — type the single word **simpler**. Want a different form — say so in words, and I'll write that way until the end of the chat.
+On top — what came out and what needs deciding now. Below the line "The rest — no decision needed now" — briefly: what I decided myself, what I did that can't be undone (sent, deleted), and where the reviewers disagreed; look there if the top says "decided myself" or you want to check me. Details on request: I name the topics in the last line. Too long or unclear — type the single word **simpler**. Want a different form — say so in words, and I'll write that way until the end of the chat.
 
 ## A new chat per task
 
@@ -58,7 +58,7 @@ If a chat does hit the limit anyway, I compress the earlier conversation into a 
 
 ## Maintenance — once a week
 
-Say "run maintenance" — I'll check the integrity of the project memory and pull in updates without touching your entries in the project memory. A good habit is once a week. If the entries in the project memory haven't changed since the last maintenance, I won't re-check them — I'll look at the plan, the files and the updates. And if maintenance already ran today and nothing has changed since, I'll only check for updates; need it again — say "run maintenance anyway".
+Say "run maintenance" — I'll check the integrity of the project memory, pull in updates and put the entries in order: what to merge, split or update, I'll show as a list — I merge and split only with your "yes", small things like links I fix myself. A good habit is once a week. If the entries in the project memory haven't changed since the last maintenance, I won't re-check them — I'll look at the plan, the files and the updates. And if maintenance already ran today and nothing has changed since, I'll only check for updates; need it again — say "run maintenance anyway".
 
 I'll also tidy the documents folder: files that haven't changed for a month and aren't in your folders I'll move to `output/archive/` — I delete nothing, and it can be undone. The first time I'll show you the list and ask; after that I move them myself — if you'd rather I didn't, say "don't move" (changed your mind — "move again"). About folders where nothing has changed for a month, I'll ask. From the work plan (`STATE.md`) I'll remove the lines about finished work older than a week and keep no more than the ten latest — I'll show you what I removed. In my notes folder I'll name what has been lying around and remove it only on your "yes".
 
@@ -78,7 +78,8 @@ I'll also tidy the documents folder: files that haven't changed for a month and 
 
 ## What I can do in this project
 
-- "**process this** / remember this" — I sort the material into the project memory.
+- "**process this** / remember this" — I sort the material into the project memory: by topic — a person, a company, a process — not a page per document; the document itself I keep as is. Not sure it's the same person or company — I'll ask; and if I'm saving by myself — I'll mark it and say so in the report.
+- "**save to memory yourself**" (only this phrase, as a separate message) — I'll record the materials you send by myself and then show what went where; a mistake — tell me, I'll fix it; "**ask me again**" — to get the questions back. Works in this program and this project folder, if the project checks work. What came out in the conversation — I'll still offer to record.
 - "**what do we know about X** / compare A and B" — I answer from memory with links to sources.
 - "**run maintenance**" — a check of the project memory plus updates, once a week.
 - "**help me choose**" — a supplier, a location, a price, a hire: I gather the options with numbers and sources, and after you choose I record what was decided and why.
