@@ -55,9 +55,13 @@ The line "possibly not the same: <basis>" — right under the page heading, with
 
 Markdown links with relative paths: `[Title](../type/slug.md)` for wiki, `[Description](../../raw/.../file.md)` for raw sources, `[Title](https://...)` for URLs. Anchor text is mandatory and human-readable.
 
+## History is the last section
+
+The section where new material goes by time (`## History`, the `## [YYYY-MM-DD]` entries of a journal page) is the last on the page, new entries in it at the bottom; service sections ("Links", `## Implementation`) are above it. So for new pages and for pages assembled by a merge or a split; old pages are not rebuilt — where the last section is another one, new material goes in by an edit ([ingest.md](ingest.md), "Write without retyping").
+
 ## Journal pages
 
-A page that accumulates observations: each entry starts with `## [YYYY-MM-DD] Title` — freshness is visible at a glance.
+A page that accumulates observations: each entry starts with `## [YYYY-MM-DD] Title` — freshness is visible at a glance; new entries go at the bottom.
 
 ## File-name prefixes
 
@@ -91,7 +95,7 @@ Decisions are marked `superseded`, never deleted. Number — the "ADR and princi
 
 ### synthesis/ — written-back answers
 
-Comparisons, retrospectives, cross-cutting analyses, briefings. Required: an introduction (what the question was) and links to the sources/pages it is built on. Synthesis gets rewritten (edit the existing page rather than spawning a new one).
+Comparisons, retrospectives, cross-cutting analyses, briefings. Required: an introduction (what the question was) and links to the sources/pages it is built on. Synthesis gets rewritten (edit the existing page rather than spawning a new one; the meaning gets rewritten, not the whole page — one edit per changed section).
 
 ### principles/ — rules extracted from work
 
@@ -114,11 +118,11 @@ Contacts: <phone/email/channel>
 Terms: <rate, commission, term, etc. — with a source>
 Identity key: <a number they have only one of: tax ID, customer number; none — empty>
 
-## History
-<the timeline of dealings; a previous field value — `- DD.MM.YYYY: <field> was <value> → <new>`>
-
 ## Links
 <links to ADRs, deals, other cards>
+
+## History
+<the timeline of dealings, new at the bottom; a previous field value — `- DD.MM.YYYY: <field> was <value> → <new>`>
 ```
 
 ### architecture/ — how our own code is built

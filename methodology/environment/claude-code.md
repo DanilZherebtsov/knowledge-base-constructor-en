@@ -68,3 +68,7 @@ In the automatic permission mode Claude Code may refuse a write into `.claude/` 
 - **After "add the checks"** the protection may let the write through; whether it lets the reply style through has not been tested by a run: it didn't — go straight to the next item.
 - **Refused again** (item 4 of the common procedure) — as a separate message: "The protection wouldn't let it through again. Switch the mode by the input box (in the terminal — Shift+Tab) from automatic to the one where I ask permission before editing files — no need to type its name into the chat — and write 'add the checks'. A window with the exact edit will appear: allow it. Then switch the mode back."
 - **Approving the checks after a write** is not needed in Claude Code (item 6 of the common procedure doesn't apply).
+
+## Write without retyping
+
+Append by an edit, not a command ([ingest.md](../ingest.md), "Write without retyping"): an edit does not depend on command permissions.

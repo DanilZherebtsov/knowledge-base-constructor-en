@@ -16,6 +16,30 @@ The single version journal of the constructor. As of 2.0.0 the product has **one
 
 ---
 
+## 3.8.0 [format]
+
+**Write without retyping: an edit changes only what is new, log and "History" entries are appended by a command; "History" is the last section of new pages; a loophole of the `raw/` guard is closed.** The reason — the ConvoMem benchmark on Qwen: the variant appending without retyping printed 36 % less on conversations 21–40 (19 pairs of 20), but together with the "facts only" rule, which is not released; this release's speed-up is not measured separately.
+
+- **Edit only what is new** (`methodology/ingest.md`, "Write without retyping"): old text in an edit only to find the place — the changed lines or one anchor line (handy — the next section's heading); the quote is unique in the file, taken from what was read, not from memory; one edit per place on a page; no retyping a section or a page to add to it.
+- **An append command** — only a new entry at the end of `wiki/log.md`, the `## History` section or a journal page, when that section is the last; one form — `test -f <file> && cat >> <file> <<'WIKI_END'`, the delimiter in single quotes, the text's first line empty; only bash/zsh/sh, without an approval window and with the project's checks working; otherwise by an edit. The catalog and the conversation note — always by an edit. No other writing commands.
+- **History is the last section** (`methodology/page-conventions.md`): in new pages and pages assembled by a merge or a split, the section where new material goes by time is last, new entries at the bottom; the `entities/` sample — "Links" before "History"; journal pages — new entries at the bottom; `synthesis/` is rewritten in meaning — by edits of sections. Old pages are not rebuilt.
+- **The `raw/` guard** (`hooks/raw_guard.py`): a command's embedded text is cut before lines ending in `\` are joined (before, a text line ending in `\` hid a second append into `raw/`); an opener line continued with `\` — whole; the closing delimiter — as the shell reads it (at the line start, nothing after; `<<-` — after tabs; as the text's first line); `<<` in quotes, a comment, `$(( ))` and `<<<` is not an embedded text; with an unquoted delimiter, `$( )` and backticks in the text are checked as commands; a new refusal — a delimiter line inside the text (the rest would run as commands); in Codex, `apply_patch` named in the text no longer gives a false refusal.
+- **Files:** `methodology/ingest.md`, `methodology/page-conventions.md`, `methodology/environment/claude-code.md`, `codex.md`, `qwen-code.md` (section "Write without retyping"), `hooks/raw_guard.py`.
+- **Not tested in practice:** the set's speed-up on any model (on Qwen — only the variant with "facts only"; that variant's cost still grew with the base); the release's command form was run by no model (checked by hand in bash, zsh, sh, dash, ksh); the one-line-anchor edit on Qwen and in Codex; Codex — the append command was not run; Qwen in modes other than `yolo`, the mode insert — only 0.29.2; Windows — the guard's new cases before publishing; on old reference pages appending hardly applies; the Russian text — the probe only in English; accepting `[format]` without options (b) and (c).
+- **How to accept:** by steps 5–8 of the "Update check". A `[format]` entry: don't count the affected notes, don't offer options (b) and (c) of step 5, don't rebuild old pages either at once or on opening — "History last" order only for new ones; to the human instead of "Will it affect them" — "new cards and journals will have their history at the end; I leave the old ones as they are". The commands of the checks' entries in the programs' settings did not change — no new approval of the checks is needed; `hooks/raw_guard.py` — from the mirror (own modified one — show the differences and ask). `HELP.md` did not change. To the human: "in memory I edit only what changes and don't rewrite the old; new cards have their history at the end, old ones I leave alone; a loophole through which a command could append to a source document is closed".
+
+### Claude only
+
+- Appending — only by an edit (`methodology/environment/claude-code.md`); the edit-only-what-is-new rule applies.
+
+### Codex only
+
+- An append command — only if the human said Codex works in the folder without approval windows (the model does not see the window); PowerShell and cmd — by an edit. Not checked by a run in Codex.
+
+### Qwen Code only
+
+- An append command — only in the `yolo` mode, which Qwen Code names in a service insert (0.29.2); in the others — by an edit. The mode is not changed for this and not advised to the human — it is not an action for the human.
+
 ## 3.7.0 [instruction]
 
 **"Knowledge order" — three fixes to 3.6.0: links are redirected on a merge in decisions too; the log and the index are not measured by the page limit; what a merge touched is checked right away.** The trigger — the check when the workshop moved to 3.6.0: maintenance rules contradicted each other and skipped the check after merges.

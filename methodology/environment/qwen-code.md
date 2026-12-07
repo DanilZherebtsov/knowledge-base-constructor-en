@@ -57,3 +57,7 @@ The common procedure — [lint.md](../lint.md), "Writing the checks and program 
 
 - **After writing `.qwen/settings.json`** the approval is dropped (it is by contents): ask the human to turn on the reminders, the saving prompt and the protection of the source documents again in the words from "First setup" (item 6 of the common procedure).
 - A write refused in the confirmation window — what is needed from the human (item 2 of the common procedure): allow the write in the window or switch the confirmation mode.
+
+## Write without retyping
+
+Qwen Code names its approval mode in a service insert "The current runtime approval mode is …" (0.29.2, observed 06.12.2026). An append command ([ingest.md](../ingest.md), "Write without retyping") — only in the `yolo` mode; another mode or no insert — by an edit. Don't change the mode for this and don't advise it to the human.

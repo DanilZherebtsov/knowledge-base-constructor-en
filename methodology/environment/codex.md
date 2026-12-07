@@ -71,3 +71,7 @@ The common procedure — [lint.md](../lint.md), "Writing the checks and program 
 - What is needed from the human in the question (item 2 of the common procedure): allow the write in the window, switch the permission mode, trust the folder, or turn on the reminders, the saving prompt and the protection of the source documents (step 2 of "First setup") — name what is needed.
 - **After writing `.codex/hooks.json`** — if the command for the human's system changed, ask them to turn on the reminders, the saving prompt and the protection of the source documents again (step 2 of "First setup") and restart Codex (item 6 of the common procedure).
 - In the description for the human, name the cost of the after-reply check: "when signed in with an API key, this costs money".
+
+## Write without retyping
+
+An append command ([ingest.md](../ingest.md), "Write without retyping") — only if the human said Codex works in this folder without approval windows; otherwise — by an edit: the model does not see an approval window. PowerShell and cmd — by an edit (section "First setup"). Not checked by a run in Codex (07.12.2026).
