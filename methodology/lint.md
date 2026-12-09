@@ -155,7 +155,7 @@ Parallel chats take "the next free" number at the same moment, and two different
 
 **Archive rules.**
 - Flat, no state subfolders. Don't rename files — renaming breaks the links that still point at them.
-- **Secrets and personal data** — check and strip them **before** the move, by the same rule as on the way into `raw/` ([ingest.md](ingest.md)).
+- **Secrets** — check and strip them **before** the move, by the same rule as on the way into `raw/`; personal data — under the "Personal data" paragraph ([ingest.md](ingest.md)).
 - **`archive/index.md` is a retirement journal, not a wiki page** (no frontmatter, outside ingest and outside `page-conventions.md`). One line per outcome, deletions included: `| date | what | from | outcome | closed by (wiki page / command) |`. The line is written **before** the action: otherwise deleting is cheaper than archiving, and cheaper here means more irreversible.
 - The archive is read from; nothing is re-sorted or cleaned inside it.
 - **Only generated material goes in** — from `tmp/` (from `output/` — into `output/archive/`, the section above). `raw/` is immutable; `wiki/` uses supersession; `specs/` keep their status in frontmatter. `scripts/` and `data/`, where they exist, have no cycle of their own — a known remainder, not closed here.

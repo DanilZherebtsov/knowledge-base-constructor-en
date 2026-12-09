@@ -16,6 +16,19 @@ The single version journal of the constructor. As of 2.0.0 the product has **one
 
 ---
 
+## 3.9.0 [instruction]
+
+**"Didn't see it — don't write it"; personal data when processing material — one rule instead of scattered ones; the human's ban follows the meaning, not the place.** Trigger — a test on a batch of 304 documents: a model described photos it never saw (the program silently dropped the image); the personal-data rule kept a scan from being moved whole; a ban on the "$" sheet did not stop the same information from being carried over from another sheet.
+
+- **Didn't see it — don't write it** (`AGENTS.md`, the "Extraction from a document" paragraph): about a file's content — only what you read yourself (after a compaction — read it again), what the wiki holds with a link, or what a document you read says about the file, with a link to it; the file name and neighbors are not a reading; about an image — only if the image is in front of you. Nothing came, or not the part you need — `[not read: <file>, what exactly]`, into the rejects list.
+- **Unread file** (`methodology/ingest.md`, new paragraph): what was read is written, the mark goes only on what is needed and did not come; a file with nothing needed is moved into `raw/` as is, with "content not read by the agent" in the header; a helper reports a status for each file and gets the human's ban in the human's words.
+- **Personal data** (`methodology/ingest.md`, new paragraph; the "Still waits for an answer" line, step 2, "What is allowed in `raw/`", "Knowledge from the conversation"; `methodology/lint.md`, "Archive rules"): contacts, addresses, contract and invoice numbers, company details from the human's materials are written without asking; ask about identity documents (children's included), bank cards and accounts, health, religion, politics, another person's income and debts; if "About the project" says directly that other people work in this folder or read it — also about other people's contacts, addresses, numbers. With no human — as a list in the report and a line in `STATE.md`. The original goes into `raw/` whole (previously "unnecessary personal data" was cut before the move).
+- **A ban follows the meaning, not the place** (`methodology/ingest.md`, new paragraph): don't open the named place; the same information, wherever it turns up, is written nowhere — not into the wiki, `STATE.md`, `output/`, a header or a report.
+- **Files:** `AGENTS.md`, `methodology/ingest.md`, `methodology/lint.md`. `HELP.md` unchanged.
+- **Not tested in practice:** Codex and Qwen Code; a program silently dropping an image is reproduced only on Qwen Code — on Claude the probe showed only that behavior did not get worse; scale — a probe on 3 files.
+- **How to accept:** by steps 5–8 of the "Update check"; no actions outside the project.
+- To the human: "I now record other people's phone numbers, addresses and contract numbers from your documents without asking, and put the originals into `raw/` whole; I ask about passports, bank accounts, health, income and debts; if other people work in this folder — tell me, I'll put that into the project description and ask about contacts too; a file I couldn't read I mark and don't describe".
+
 ## 3.8.0 [format]
 
 **Write without retyping: an edit changes only what is new, log and "History" entries are appended by a command; "History" is the last section of new pages; a loophole of the `raw/` guard is closed.** The reason — the ConvoMem benchmark on Qwen: the variant appending without retyping printed 36 % less on conversations 21–40 (19 pairs of 20), but together with the "facts only" rule, which is not released; this release's speed-up is not measured separately.
