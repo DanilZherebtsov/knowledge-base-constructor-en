@@ -18,6 +18,16 @@ The single version journal of the constructor. As of 2.0.0 the product has **one
 
 ---
 
+## 3.12.1 [instruction]
+
+**An empty Hermes rules file doesn't shadow `AGENTS.md`.** In Hermes the environment check took any `.hermes.md`, `HERMES.md` or `AGENTS.override.md` in the project folder for a shadowing file — an empty one too. Hermes skips an empty file; on the local-llm device these names are closed with empty read-only files so the agent can't create them — and every new conversation started with a false warning.
+
+- **Checks** (`hooks/env_check.py`): only a non-empty file counts as shadowing; an empty one — the next on the list.
+- **The environment file** (`methodology/environment/hermes.md`): "the first one found" → "the first non-empty one".
+- **Files:** `hooks/env_check.py`, `methodology/environment/hermes.md`.
+- **Not proven in use:** a file of spaces only the check counts as non-empty — how Hermes treats it is not checked against its code.
+- **How to adopt:** by steps 5–8 of "Update check"; no action outside the project.
+
 ## 3.12.0 [instruction]
 
 **Hermes — the fourth program.** The project runs its checks in Hermes: the reminders before each message (consent to save, source marks, "simpler", the saving mode), the note at the start of a conversation and after compaction. The reason — a device with a local model where the agent is Hermes: without this release the checks don't run there.
