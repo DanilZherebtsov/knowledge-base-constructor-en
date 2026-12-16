@@ -1,6 +1,6 @@
 # The independent review gate — before doing the work
 
-One mechanism for every task: **before a nontrivial task is executed, its task statement passes several independent reviews**. "Independent" = a separate subagent with its own context, without the conversation's history (how to start one in your program — the environment file, section "Subagents without the conversation's history"); reviewers **do not see each other's verdicts**; each one's instruction is to look for *what is wrong*, not to confirm what has already been decided.
+One mechanism for every task: **before irreversible or wide-impact work is executed (and when the human asks "review it properly"), its task statement passes several independent reviews; everything else — no statement reviewers: the understanding check with the human and settling it by doing**. "Independent" = a separate subagent with its own context, without the conversation's history (how to start one in your program — the environment file, section "Subagents without the conversation's history"); reviewers **do not see each other's verdicts**; each one's instruction is to look for *what is wrong*, not to confirm what has already been decided.
 
 Read on trigger from `AGENTS.md` ("How the agent works on tasks"). For our own code, [software-engineering.md](software-engineering.md) builds its execution cycle and the gate's second half on top of this one (a re-review after the code is written, correctness through an actual run).
 
@@ -31,23 +31,21 @@ Does not apply to your own reading of a document, to working searches along the 
 
 ## When it engages
 
-**Engages** when the task is nontrivial (it needs a choice between approaches, or a plan of several steps) **and** its result is worth something: it changes the product's behaviour, spends money, goes outside, or lands in `wiki/` as canonical.
+**Engages** when the work is irreversible or wide in impact (the signs are below, "What counts as irreversible" and "What counts as wide in impact") or the human asks to review it properly. Own code — at its own depth ([software-engineering.md](software-engineering.md)).
 
-**Does not engage** on the trivial (a typo, a rename, restating a page) or on the cheap-and-reversible. In doubt — treat the task as nontrivial, but take the lower depth.
+**Does not engage** on everything else: there the understanding check with the human and settling it by doing are enough. In doubt whether it is irreversible or wide — say so in the understanding check; the human decides.
 
-## Depth by risk, not one size for everything
+## Depth
 
-| Risk | Lenses | Which ones |
-|---|---|---|
-| **Cosmetic / isolated additive** — does not touch logic, money, obligations, or data; a self-contained piece with no connections | **2**, a single pass | one on correctness, one on impact |
-| **Routine local work** | **3 + 1** | three on correctness and completeness, one on impact on neighbouring areas |
-| **Irreversible or wide in impact** | **3 + 1 + an adversarial round** | plus an adversarial pass: prove the decision does harm |
+**Irreversible or wide in impact** — **3 + 1 + an adversarial round**: three lenses on correctness and completeness, one on impact on neighbouring areas, then an adversarial pass — prove the decision does harm. **Own code** — the depth of [software-engineering.md](software-engineering.md) (cosmetic — 2, routine — 3 + 1 there).
 
 A full cycle over text and styling is the same overspend as a gate skipped on a risky change.
 
 **What counts as irreversible.** It cannot be undone, or undoing it is expensive: a signature and a financial commitment; anything sent outside (an email, a publication, data handed to a third party); deletion or overwriting with no copy; anything pinned for a long time (a tariff, a domain, a data schema, a public contract); silent data corruption.
 
-The strengthening is triggered by a **concrete flag** from the impact reviewer — a named item from the list above, not a general sense that "the task is important". Otherwise the strengthened path becomes the default for everything, and the human starts routing around the gate entirely.
+**What counts as wide in impact.** It touches what others rely on: shared data, other programs, project rules, a decision or principle in `wiki/` — or many places at once. An ordinary wiki page from ingest is not wide.
+
+The gate is triggered by a **concrete sign** from the lists above, named in words, not a general sense that "the task is important". Otherwise the strengthened path becomes the default for everything, and the human starts routing around the gate entirely.
 
 ## What the reviewers are given
 
@@ -83,7 +81,7 @@ There may be no separate reviewers to be had: the tool is absent in this environ
 
 **Irreversible and wide-impact work does not degrade.** On the strengthened contour there is no substitute: a disproof round run inside the shared context is not weakened but imitated, because it disproves its own work and already knows every earlier verdict. The reviewers cannot be launched and the task is irreversible → **stop and ask the human**, rather than pass with something weaker.
 
-**Below the strengthened contour — what remains:**
+**Below the strengthened contour (own code and a review on request) — what remains:**
 
 1. **Doing it first.** Everything that converts into settling it by doing — a run, a recomputation, a check against the source — is converted (see "If you can settle it by doing it, settle it by doing it"). When independence is lost this is the one part of the gate that loses nothing, so its share grows rather than staying put.
 2. **The remainder — passes with different instructions**, not the same number of lenses. Copies of one instruction inside a shared context do not create independence: a later pass reads the earlier ones and agrees with them. The variety of instructions is kept; the count is not.
